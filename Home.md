@@ -46,79 +46,71 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * How would you manage conflicts between edits made by different users to the same note?
 
-* There are several approaches we could take to this; 
-** We could either give precedence to the last change seen. 
-** We could agree on a rule that the creator always overrides others in the case of a conflict. 
-** Or we could mark a note as locked when a user starts to edit and propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon save by the locking user we could clear the lock and allow other's to edit.
+* There are several approaches we could take to this;
+1. We could either give precedence to the last change seen. 
+1. We could agree on a rule that the creator always overrides others in the case of a conflict. 
+1. Or we could mark a note as locked when a user starts to edit and propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon save by the locking user we could clear the lock and allow other's to edit.
 
 
-
-
-Summary of steps taken, with time spent
+## Summary of steps taken, with time spent
 
 2 hours:
 
 - Set up repo and boilerplate Vue app
-http://vuejs-templates.github.io/webpack/
-Followed installation and getting started notes
+1. http://vuejs-templates.github.io/webpack/
+1. Followed installation and getting started notes
 
 - Implemented vuex for store/persistence
-https://www.npmjs.com/package/vuex
-Addition of store and basic components from to do list tutorial can now add, edit, complete and remove todos
+1. https://www.npmjs.com/package/vuex
+1. Addition of store and basic components from to do list tutorial can now add, edit, complete and remove todos
 
 - Refactored components from todos to notes
-merged vuex branch up to develop created a new branch from develop called todos-to-notes
-refactored todos to notes
-added created date, and filter using moment to display it
-updated styling/layout
-added basic validation of note description
-merged todos-to-notes up to develop
+1. merged vuex branch up to develop created a new branch from develop called todos-to-notes
+1. refactored todos to notes
+1. added created date, and filter using moment to display it
+1. updated styling/layout
+1. added basic validation of note description
+1. merged todos-to-notes up to develop
 
 
 1 hour:
 
 - Implemented local storage of notes
-created a new branch from develop called local-store
-allocate guid to the user, store locally, along with notes - http://guid.us/GUID/JavaScript needed some form of id, pseudo guid, used this and translated into ES6 syntax
-rehydrate app from local storage on start/page reload
-persist add, edit and remove in local storage
-persist archival of notes in local storage, using the newly added identifier to find and update the archived note
-
-
-
+1. created a new branch from develop called local-store
+1. allocate guid to the user, store locally, along with notes - http://guid.us/GUID/JavaScript needed some form of id, pseudo guid, used this and translated into ES6 syntax
+1. rehydrate app from local storage on start/page reload
+1. persist add, edit and remove in local storage
+1. persist archival of notes in local storage, using the newly added identifier to find and update the archived note
 
 
 3 hours: 
 
 - Implemented use of web socket server
-read up on web sockets
-implemented basic connection
-allocated user an identifier for reference
-show user id against notes 
-send a message to socket server whenever there is a change to user's notes (add, edit, archive or remove)
-process received messages from socket server informing of another user's note changes
-show other user's notes
-List of other connected users (Connection status, only set upon connection, not updated/maintained so inaccurate)
+1. read up on web sockets
+1. implemented basic connection
+1. new branch sockets created for this part of the build
+1. allocated user an identifier for reference
+1. show user id against notes 
+1. send a message to socket server whenever there is a change to user's notes (add, edit, archive or remove)
+1. process received messages from socket server informing of another user's note changes
+1. show other user's notes
+1. List of other connected users (Connection status, only set upon connection, not updated/maintained so inaccurate)
 
 
-
-IN PROGRESS:
+### IN PROGRESS / TODO:
 
 N hours:
 
 - Implement in memory storage on web socket server
-
-TODO:
-
-create my own socket server
-create an array of notes in memory using node-cache
-create a route listing all notes from memory to demonstrate server side 'persistence'
+1. create my own socket server
+1. create an array of notes in memory using node-cache
+1. create a route listing all notes from memory to demonstrate server side 'persistence'
 
 
 
 ??? N hours:
 
-- Implemented persistent server-side storage (stretch goal)
+- Implement persistent server-side storage (stretch goal)
 
 
 
