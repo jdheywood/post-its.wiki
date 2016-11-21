@@ -96,30 +96,25 @@ There are several approaches we could take to this;
 1. show other user's notes
 1. List of other connected users (Connection status, only set upon connection, not updated/maintained so inaccurate)
 
+1 hour:
+
+- Implemented in memory storage on web socket server
+1. created my own socket server based on the example and further research due to deployment challenges!
+1. added unique legible user names to SPA interface, courtesy of: https://jsfiddle.net/katowulf/3gtDf/
+
+2 hours:
+
+- Deploy hosted SPA and websocket server applications to Heroku; 
+- http://post-its-demo.herokuapp.com/
+- http://post-its-socket-server-demo.herokuapp.com/
+
 
 ### IN PROGRESS / TODO:
 
-N hours:
-
-- Implement in memory storage on web socket server
-1. create my own socket server
 1. create an array of notes in memory using node-cache
 1. create a route listing all notes from memory to demonstrate server side 'persistence'
-
 
 
 ??? N hours:
 
 - Implement persistent server-side storage (stretch goal)
-
-
-
-??? Nice touches
-
-Unique legible user names: https://jsfiddle.net/katowulf/3gtDf/
-
-
-
-
-
-
