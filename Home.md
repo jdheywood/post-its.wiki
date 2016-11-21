@@ -36,20 +36,20 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * Having never used Vue or Websockets I decided to use a template project and learn the fundamentals to get a working prototype running, and then research and implement communication via the socket server provided. I made a choice not to test drive the development due to time constraints as I needed to learn a new framework and create a running application in a relatively short space of time. 
 
-1. How would you manage users going offline and online?
+2. How would you manage users going offline and online?
 
 * We could periodically attempt to ping the socket server or another remote endpoint, and use the response from this to indicate connection status. Once we know that we can use local storage as our cache of unsynced changes and when a connection is available after a period of being offline we could send up unsynced data
 
-1. How would you manage allowing users to continue editing and adding notes when in offline mode and then syncing when they come back online?
+3. How would you manage allowing users to continue editing and adding notes when in offline mode and then syncing when they come back online?
 
 * Answered above, if the user is offline then do not send messages to the socket server, just mark content as unsynced and store locally until later, then send and mark as synced when online
 
-1. How would you manage conflicts between edits made by different users to the same note?
+4. How would you manage conflicts between edits made by different users to the same note?
 
-* There are several approaches we could take to this;
-1. We could either give precedence to the last change seen. 
-1. We could agree on a rule that the creator always overrides others in the case of a conflict. 
-1. Or we could mark a note as locked when a user starts to edit and propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon save by the locking user we could clear the lock and allow other's to edit.
+There are several approaches we could take to this;
+* We could either give precedence to the last change seen. 
+* We could agree on a rule that the creator always overrides others in the case of a conflict. 
+* Or we could mark a note as locked when a user starts to edit and propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon save by the locking user we could clear the lock and allow other's to edit.
 
 
 ## Summary of steps taken, with time spent
