@@ -26,7 +26,7 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * A race condition exists on the edit of the same note by two (and presumably more) users, the last user to save receives a duplicate that is never synced to the other user's notes, due to the way I have written the logic. This could probably be solved by the socket server mediating somehow but I would need to think through a solution, again this is a trade-off of time vs value, for a production system this is a must have, for a demo project awareness of the issue is more important than a solution
 
-* I initially created my repository in bitbucket, so have moved over but in so doing have lost my branch history, if you wish to see this let me know and I can provide a link to the bitbucket repository
+* I initially created my repository in bitbucket, so have moved over to github but in so doing may have mangled my commit history! I've pushed all my local branches to this new remote and will work from here from now on so you can see the branches and how I've broken down the tasks as per the summary below.
 
 
 
