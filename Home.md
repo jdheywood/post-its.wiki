@@ -32,19 +32,19 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 ## Questions & Answers
 
-* What was your reasoning for implementing the solution they way you have?
+1. What was your reasoning for implementing the solution they way you have?
 
 * Having never used Vue or Websockets I decided to use a template project and learn the fundamentals to get a working prototype running, and then research and implement communication via the socket server provided. I made a choice not to test drive the development due to time constraints as I needed to learn a new framework and create a running application in a relatively short space of time. 
 
-* How would you manage users going offline and online?
+1. How would you manage users going offline and online?
 
 * We could periodically attempt to ping the socket server or another remote endpoint, and use the response from this to indicate connection status. Once we know that we can use local storage as our cache of unsynced changes and when a connection is available after a period of being offline we could send up unsynced data
 
-* How would you manage allowing users to continue editing and adding notes when in offline mode and then syncing when they come back online?
+1. How would you manage allowing users to continue editing and adding notes when in offline mode and then syncing when they come back online?
 
 * Answered above, if the user is offline then do not send messages to the socket server, just mark content as unsynced and store locally until later, then send and mark as synced when online
 
-* How would you manage conflicts between edits made by different users to the same note?
+1. How would you manage conflicts between edits made by different users to the same note?
 
 * There are several approaches we could take to this;
 1. We could either give precedence to the last change seen. 
