@@ -18,7 +18,7 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * There is no routing in place, the app is served on the root, if we were to build out the application we would need to set up routing as the functionality grows
 
-* During development I spotted the odd message sent to the socket server of 'Test text', my code handled this but unsure where this was coming from
+* During development I spotted the odd message sent to the socket server of 'Test text', my code handled this but unsure where this was coming from, I was using a demo socket server initially until I got my own running so perhaps another app was pinging that whilst I was working, or it was the ghost in the machine.
 
 * I have not implemented explicit closing of connections, nor an accurate connection status of users, I do have a list of connected users but this is created as users connect and are not actively maintained, this missing functionality was purely down to time
 
