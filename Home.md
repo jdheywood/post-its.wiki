@@ -112,6 +112,9 @@ There are several approaches we could take to this;
 - created arrays of users and notes in memory using node-cache
 - ensured that on client connect the user and local notes are sent to the server for sync to other connected clients
 
-??? N hours:
 
-- Implement persistent (to disk) server-side storage (stretch goal)
+TODO
+
+Estimate 2-3 hours:
+
+- Implement persistent (to disk) server-side storage 
