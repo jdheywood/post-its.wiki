@@ -10,7 +10,7 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * I have used the boilerplate vue-cli project from the official VueJs templates, I have not used webpack before so I need to spend some time understanding the dev setup, but it just works out of the box which is nice. The hot reloading is especially good.
 
-* On that note, I have manually pulled in bootstrap CSS and fonts for some styling tweaks, which is probably entirely wrong as I have circumvented webpack if I had more time I would learn how to do this properly.
+* On that note, I have manually pulled in bootstrap CSS and fonts for some styling tweaks, which is probably entirely wrong as I have circumvented webpack. If I had more time I would learn how to do this properly.
 
 * The tests do not run, again with more time I would like to get at least some form of unit testing in place.
 
@@ -22,11 +22,17 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * I have not implemented explicit closing of connections, nor an accurate connection status of users, I do have a list of connected users but this is created as users connect and are not actively maintained, this missing functionality was purely down to time
 
-* I have implemented my own socket server, now when the client connects it sends its user and any local notes it may already have (from local storage) to the socket server, this in turn stores this data (initially in memory cache but eventually will be to a database/document store) and then broadcasts all users and notes back to everyone. This is a bit heavy handed but it means that everyone gets updated, each client handles the messages appropriately and stores in its own local storage, thus completing the sync. This now mitigates the client side distributed sync I had previously that had a problem when everyone is offline, or if everyone cleared their local storage all system notes would have been lost forever. Now as long as the socket server remains up and it's memory cache entact the system state is preserved. Proper redundancy can be achieved via storage to disk, either a database or document store such as Mongo, given the time.
+* I have implemented my own socket server, now when the client connects it sends its user and any local notes it may already have (from local storage) to the socket server, this in turn stores this data (initially in memory cache but eventually will be to a database/document store) and then broadcasts all users and notes back to everyone. 
 
-* A race condition exists on the edit of the same note by two (and presumably more) users, the last user to save receives a duplicate that is never synced to the other user's notes, due to the way I have written the logic. This could be solved by locking the notes upon edit, and propogating the lock. So only one user can edit one note at a time, upon save the note would be unlocked and the note could be edited by another user and start the cycle again, this feature is a trade-off of time vs value, for a production system this is a must have, for a demo project awareness of the issue is more important than a solution
+This is a bit heavy handed but it means that everyone gets updated, each client handles the messages appropriately and stores in its own local storage, thus completing the sync. 
 
-* I initially created my repository in bitbucket, so have moved over to github but in so doing may have mangled my commit history! I've pushed all my local branches to this new remote and continued work from here so you can see the branches and how I've broken down the tasks as per the summary below.
+This now mitigates the client side distributed sync I had previously that had a problem where system notes would have been lost forever when everyone was offline, or if everyone cleared their local storage. 
+
+Now as long as the socket server remains up and it's memory cache intact the system state is preserved. Proper redundancy can be achieved via storage to disk, either a database or document store such as Mongo, given the time.
+
+* A race condition exists on the edit of the same note by two (and presumably more) users, the last user to save receives a duplicate that is never synced to the other user's notes, due to the way I have written the logic. This could be solved by locking the notes upon edit and propagating the lock. So only one user can edit one note at a time, upon saving the note would be unlocked and the note could be edited by another user and start the cycle again, this feature is a trade-off of time vs value, for a production system this is a must have, for a demo project at least we are aware of it and can decide on time vs value to fix/implement.
+
+* I initially created my repository in bitbucket, so have moved over to GitHub but in so doing may have mangled my commit history! I've pushed all my local branches to this new remote and continued work from here so you can see the branches and how I've broken down the tasks as per the summary below.
 
 
 ## Questions & Answers
@@ -37,7 +43,7 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 2. How would you manage users going offline and online?
 
-* We could periodically attempt to ping the socket server or another remote endpoint, and use the response from this to indicate connection status. Once we know that we can use local storage as our cache of unsynced changes and when a connection is available after a period of being offline we could send up unsynced data
+* We could periodically attempt to ping the socket server or another remote endpoint and use the response from this to indicate connection status. Once we know that we can use local storage as our cache of unsynced changes and when a connection is available after a period of being offline we could send up unsynced data
 
 3. How would you manage allowing users to continue editing and adding notes when in offline mode and then syncing when they come back online?
 
@@ -48,7 +54,7 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 There are several approaches we could take to this;
 * We could either give precedence to the last change seen. 
 * We could agree on a rule that the creator always overrides others in the case of a conflict. 
-* Or my preferred solution (and one which would mitigate the race condition duplicate note scenario described above) is to mark a note as locked when a user starts to edit, propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon saving of the locked note we could clear the lock, propagte this via the server and allow other's to edit.
+* Or my preferred solution (and one which would mitigate the race condition duplicate note scenario described above) is to mark a note as locked when a user starts to edit, propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon saving of the locked note we could clear the lock, propagate this via the server and allow other's to edit.
 
 
 ## Summary of steps taken, with time spent
