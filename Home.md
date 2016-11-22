@@ -22,12 +22,11 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * I have not implemented explicit closing of connections, nor an accurate connection status of users, I do have a list of connected users but this is created as users connect and are not actively maintained, this missing functionality was purely down to time
 
-* I have not implemented my own socket server yet, however, due to the way I have built the client side app when a new user connects they receive all notes in the system as each user's local storage is used as a distributed replica of the notes. So when user B connects, user A receives a message from the socket server of this and then broadcasts its user and notes, everyone else connected then gets these messages and either ignores as nothing has changed, or updates their local storage to match as they are new, the downside to this is that if everyone is offline, or if everyone clears their local storage the notes will be lost forever, so there needs to be a central copy
+* I have implemented my own socket server, now when the client connects it sends its user and any local notes it may already have (from local storage) to the socket server, this in turn stores this data (initially in memory cache but eventually will be to a database/document store) and then broadcasts all users and notes back to everyone. This is a bit heavy handed but it means that everyone gets updated, each client handles the messages appropriately and stores in its own local storage, thus completing the sync. This now mitigates the client side distributed sync I had previously that had a problem when everyone is offline, or if everyone cleared their local storage all system notes would have been lost forever. Now as long as the socket server remains up and it's memory cache entact the system state is preserved. Proper redundancy can be achieved via storage to disk, either a database or document store such as Mongo, given the time.
 
-* A race condition exists on the edit of the same note by two (and presumably more) users, the last user to save receives a duplicate that is never synced to the other user's notes, due to the way I have written the logic. This could probably be solved by the socket server mediating somehow but I would need to think through a solution, again this is a trade-off of time vs value, for a production system this is a must have, for a demo project awareness of the issue is more important than a solution
+* A race condition exists on the edit of the same note by two (and presumably more) users, the last user to save receives a duplicate that is never synced to the other user's notes, due to the way I have written the logic. This could be solved by locking the notes upon edit, and propogating the lock. So only one user can edit one note at a time, upon save the note would be unlocked and the note could be edited by another user and start the cycle again, this feature is a trade-off of time vs value, for a production system this is a must have, for a demo project awareness of the issue is more important than a solution
 
-* I initially created my repository in bitbucket, so have moved over to github but in so doing may have mangled my commit history! I've pushed all my local branches to this new remote and will work from here from now on so you can see the branches and how I've broken down the tasks as per the summary below.
-
+* I initially created my repository in bitbucket, so have moved over to github but in so doing may have mangled my commit history! I've pushed all my local branches to this new remote and continued work from here so you can see the branches and how I've broken down the tasks as per the summary below.
 
 
 ## Questions & Answers
@@ -49,7 +48,7 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 There are several approaches we could take to this;
 * We could either give precedence to the last change seen. 
 * We could agree on a rule that the creator always overrides others in the case of a conflict. 
-* Or we could mark a note as locked when a user starts to edit and propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon save by the locking user we could clear the lock and allow other's to edit.
+* Or my preferred solution (and one which would mitigate the race condition duplicate note scenario described above) is to mark a note as locked when a user starts to edit, propagate that lock to all other users and ensure the application does not allow a user to edit a 'locked' note. Upon saving of the locked note we could clear the lock, propagte this via the server and allow other's to edit.
 
 
 ## Summary of steps taken, with time spent
@@ -104,17 +103,15 @@ There are several approaches we could take to this;
 
 2 hours:
 
-- Deploy hosted SPA and websocket server applications to Heroku; 
+- Deployed hosted SPA and websocket server applications to Heroku; 
 - http://post-its-demo.herokuapp.com/
 - http://post-its-socket-server-demo.herokuapp.com/
 
+1 hour:
 
-### IN PROGRESS / TODO:
-
-1. create an array of notes in memory using node-cache
-1. create a route listing all notes from memory to demonstrate server side 'persistence'
-
+- created arrays of users and notes in memory using node-cache
+- ensured that on client connect the user and local notes are sent to the server for sync to other connected clients
 
 ??? N hours:
 
-- Implement persistent server-side storage (stretch goal)
+- Implement persistent (to disk) server-side storage (stretch goal)
