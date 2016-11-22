@@ -20,7 +20,7 @@ The steps I've undertaken to get here are below (with some estimates of time tak
 
 * During development I spotted the odd message sent to the socket server of 'Test text', my code handled this but unsure where this was coming from, I was using a demo socket server initially until I got my own running so perhaps another app was pinging that whilst I was working, or it was the ghost in the machine.
 
-* I have not implemented explicit closing of connections, nor an accurate connection status of users, I do have a list of connected users but this is created as users connect and are not actively maintained, this missing functionality was purely down to time
+* I have not implemented explicit closing of connections, nor an accurate connection status of users, I do have a list of connected users but this is created as users connect and is not actively maintained (other than when closing your connection, others see you disappear from their connected user list). This missing functionality was purely down to time, it would be nice to show status against the usernames on individual notes.
 
 * I have implemented my own socket server, now when the client connects it sends its user and any local notes it may already have (from local storage) to the socket server, this in turn stores this data (initially in memory cache but eventually will be to a database/document store) and then broadcasts all users and notes back to everyone. 
 
