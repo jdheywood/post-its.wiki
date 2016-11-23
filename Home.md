@@ -32,6 +32,8 @@ Now as long as the socket server remains up and it's memory cache intact the sys
 
 * A race condition exists on the edit of the same note by two (and presumably more) users, the last user to save receives a duplicate that is never synced to the other user's notes, due to the way I have written the logic. This could be solved by locking the notes upon edit and propagating the lock. So only one user can edit one note at a time, upon saving the note would be unlocked and the note could be edited by another user and start the cycle again, this feature is a trade-off of time vs value, for a production system this is a must have, for a demo project at least we are aware of it and can decide on time vs value to fix/implement.
 
+* One thing I found when developing the socket server and connecting to this is that in my implementation (hosted in Heroku) I need to leave the port number off the address that the client app uses to connect, a minor point but it caused a bit of pain.
+
 * I initially created my repository in bitbucket, so have moved over to GitHub but in so doing may have mangled my commit history! I've pushed all my local branches to this new remote and continued work from here so you can see the branches and how I've broken down the tasks as per the summary below.
 
 
